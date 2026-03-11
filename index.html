@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+overflow:hidden;
+color:white;
+}
+
+/* Moon */
+
+.moon{
+position:absolute;
+top:60px;
+right:80px;
+width:100px;
+height:100px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 40px white;
+}
+
+/* Stars */
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.3}
+50%{opacity:1}
+100%{opacity:0.3}
+}
+
+/* Button */
+
+button{
+padding:16px 40px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:rgba(255,255,255,0.2);
+color:white;
+cursor:pointer;
+backdrop-filter:blur(10px);
+transition:0.3s;
+box-shadow:0 0 20px rgba(255,255,255,0.4);
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Card */
+
+.card{
+margin-top:30px;
+background:rgba(255,255,255,0.15);
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:320px;
+display:none;
+backdrop-filter:blur(10px);
+animation:popup 0.6s ease;
+}
+
+@keyframes popup{
+0%{transform:scale(0)}
+100%{transform:scale(1)}
+}
+
+.card h2{
+color:#ffd700;
+}
+
+/* Confetti */
+
+.confetti{
+position:absolute;
+font-size:20px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(100vh)}
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="moon"></div>
+
+<div class="star" style="top:50px;left:40px;"></div>
+<div class="star" style="top:140px;left:200px;"></div>
+<div class="star" style="top:220px;left:100px;"></div>
+<div class="star" style="top:180px;left:320px;"></div>
+
+<div class="confetti" style="left:20%">🎉</div>
+<div class="confetti" style="left:40%">✨</div>
+<div class="confetti" style="left:60%">🎊</div>
+<div class="confetti" style="left:80%">🌟</div>
+
+<button onclick="showCard()">💌 Open Eid Message</button>
+
+<div class="card" id="eidCard">
+<h2>🌙 Eid Mubarak 🌙</h2>
+<p>May Allah bring happiness and peace in your life. 🕌✨</p>
+<p>😄 Aur haan... mujhe Eidi bhejna mat bhoolna! 💸🎁</p>
+</div>
+
+<script>
+
+function showCard(){
+document.getElementById("eidCard").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
